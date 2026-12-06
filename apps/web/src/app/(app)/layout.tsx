@@ -1,0 +1,16 @@
+import { Sidebar } from "@/components/layout/sidebar";
+import { Topbar } from "@/components/layout/topbar";
+import { MobileBottomBar } from "@/components/layout/mobile-nav";
+
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-screen bg-background">
+      <Sidebar />
+      <div className="flex min-h-screen flex-1 flex-col">
+        <Topbar />
+        <main className="flex-1 pb-20 lg:pb-0">{children}</main>
+      </div>
+      <MobileBottomBar />
+    </div>
+  );
+}
